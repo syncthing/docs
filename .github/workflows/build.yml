@@ -111,7 +111,8 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/syncthing/docs-pre-rendered.git _site
           rm -rf _site/.git
-          go run _script/lsver.go _site > _site/versions.json
+          ( pushd _script && go install ./lsver )
+          lsver _site > _site/versions.json
 
       - name: Prepare site (html)
         uses: actions/download-artifact@v4

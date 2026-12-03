@@ -1,7 +1,7 @@
 #!/bin/sh
 set -euo pipefail
 
-go install github.com/calmh/git-contributors@latest
+( pushd _script && go install ./git-contributors )
 git-contributors --read-authors=AUTHORS --authors > authors-new
 grep \# AUTHORS > authors-hdr
 cat authors-hdr authors-new > AUTHORS
