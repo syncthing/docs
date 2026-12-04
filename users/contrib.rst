@@ -23,7 +23,7 @@ Cross-platform
 - `SyncUp <https://github.com/sidtech-solutions/syncup>`__
 
   An open-source Syncthing client, powered by the Syncthing daemon via gomobile.
-  Available on Android, and iOS.
+  Available on Android and iOS.
 
 Android
 ~~~~~~~
