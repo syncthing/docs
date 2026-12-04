@@ -12,6 +12,11 @@ This page covers how to configure Syncthing for file synchronization, including 
 Configuration File Locations
 ----------------------------
 
+To see the active paths for your installation, run ``syncthing paths``.
+If your service uses ``--home`` or the ``--config`` and ``--data`` pair,
+pass the same options to ``syncthing paths`` and run it as the same user.
+The output lists the configuration file and the index database separately.
+
 The default configuration and database directory locations are:
 
 ::
