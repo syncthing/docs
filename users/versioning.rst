@@ -36,7 +36,12 @@ A :opt:`configuration option <folder.versioning.params.cleanoutDays>` is
 available to clean the trash can from files older than a specified number of
 days.  If this is set to a positive number of days, files will be removed when
 they have been in the trash can that long.  Setting this to zero prevents any
-files from being removed from the trash can automatically.
+files from being removed based on age.
+
+The :opt:`~folder.versioning.params.maxSize` option (added in 2.2.0) limits
+the total size of files in the trash can. During cleanup, files past the age
+limit are removed first, then the oldest remaining files are removed until
+the total size fits within the limit. Zero means unlimited.
 
 Simple File Versioning
 ----------------------
@@ -49,6 +54,12 @@ versions of the file it should :opt:`~folder.versioning.params.keep`.  For
 example, if you set this value to 5, if a file is replaced 5 times on a remote
 device, you will see 5 time-stamped versions on that file in the ``.stversions``
 folder on the other devices sharing the same folder.
+
+The :opt:`~folder.versioning.params.maxSize` option (added in 2.2.0) also
+applies to simple versioning. During cleanup, version count and age limits
+are applied first, then the oldest remaining versions across all files are
+removed until their total size fits within the limit. Versions are ordered
+by the timestamp in their filename. Zero means unlimited.
 
 
 Staggered File Versioning
@@ -282,6 +293,7 @@ example of such a section in the XML:
             <fsType>basic</fsType>
             <param key="cleanoutDays" val="0"></param>
             <param key="keep" val="5"></param>
+            <param key="maxSize" val="0"></param>
         </versioning>
     </folder>
 
@@ -330,6 +342,12 @@ example of such a section in the XML:
 
     The number of days to keep files in the versions folder.  Zero means to keep
     forever.  Older elements encountered during cleanup are removed.
+
+.. option:: folder.versioning.params.maxSize
+
+    The maximum total size of versioned files, in bytes. Zero means unlimited.
+    During cleanup, the oldest files are removed until the total size fits
+    within this limit, after applying age and version count limits.
 
 .. option:: folder.versioning.params.keep
 
