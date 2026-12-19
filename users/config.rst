@@ -629,6 +629,17 @@ The following child elements may exist:
     hash. This index can be costly for large folders, so indexing can be
     disabled with the tradeoff of using more bandwidth for transfers.
 
+.. option:: folder.crossFolderBlockReuse
+
+    .. versionadded:: 2.2.1
+
+    Whether to allow reuse of block data between folders when syncing; defaults
+    to ``true``. Cross-folder block reuse avoids downloading data for a folder
+    that is already available locally in a different folder. The tradeoff is
+    that looking for that data requires more database lookups, and that it
+    enables peers who know the block hash of data in a different folder to
+    acquire a copy of it. For full folder isolation, set it to ``false``.
+
 
 Device Element
 --------------
