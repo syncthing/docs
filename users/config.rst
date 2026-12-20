@@ -21,6 +21,16 @@ The default configuration and database directory locations are:
     $HOME/Library/Application Support/Syncthing
     %LOCALAPPDATA%\Syncthing
 
+To find the paths used by a running instance, open the web GUI and select
+**Help** > **About** > **Paths**. Look for **Configuration Directory**,
+**Configuration File**, and **Database Location**. If prompted, sign in
+to view the paths.
+
+From the command line, run ``syncthing paths`` as the user that runs
+Syncthing. If the service uses ``--home`` or the ``--config`` and ``--data``
+pair, pass the same options to ``syncthing paths``. The output lists the
+configuration file and the index database separately.
+
 
 .. _config-locations:
 
