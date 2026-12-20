@@ -17,6 +17,14 @@ Cross-platform
 
 - `Syncthing Tray <https://martchus.github.io/syncthingtray>`__
 
+  Provides a tray icon and further platform integrations for Syncthing.
+  Available on Android, Linux, macOS, and Windows.
+
+- `SyncUp <https://github.com/sidtech-solutions/syncup>`__
+
+  An open-source Syncthing client, powered by the Syncthing daemon via gomobile.
+  Available on Android and iOS.
+
 Android
 ~~~~~~~
 
