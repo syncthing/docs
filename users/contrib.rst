@@ -189,7 +189,7 @@ MacPorts: `syncthing <https://ports.macports.org/port/syncthing/>`__ ::
 OpenBSD
 ~~~~~~~
 
-Official ports: `syncthing <https://cvsweb.openbsd.org/cgi-bin/cvsweb/ports/net/syncthing>`__ and `QSyncthingTray <https://cvsweb.openbsd.org/cgi-bin/cvsweb/ports/net/qsyncthingtray>`__
+Official port: `syncthing <https://cvsweb.openbsd.org/ports/net/syncthing/>`__
 
 OpenSUSE
 ~~~~~~~~
