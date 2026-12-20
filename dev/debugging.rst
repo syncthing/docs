@@ -23,7 +23,7 @@ look closer at what Syncthing knows about the file. You'll need to do these
 steps on *both* the receiving side and sending side. We will need to use the
 Syncthing CLI for this.
 
-First, an extract of database metadata for the file, taked by the command::
+First, an extract of database metadata for the file, taken by the command::
 
     syncthing debug database-file $folderID $fileName
 
@@ -32,7 +32,7 @@ and ``fileName`` is the name of the file, including any directories,
 relative to the folder root. Make sure to use quotes around the file name if
 it includes spaces.
 
-Second, details of the file information for the file in question, taked by
+Second, details of the file information for the file in question, taken by
 the command::
 
     syncthing cli debug file $folderID $fileName
