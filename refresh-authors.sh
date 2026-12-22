@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ( pushd _script && go install ./git-contributors )
-git-contributors --read-authors=AUTHORS --authors > authors-new
+$(go env GOBIN)/git-contributors --read-authors=AUTHORS --authors > authors-new
 grep \# AUTHORS > authors-hdr
 cat authors-hdr authors-new > AUTHORS
 rm authors-hdr authors-new
