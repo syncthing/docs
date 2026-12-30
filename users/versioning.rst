@@ -87,7 +87,9 @@ Maximum Age
     deleted files in the ``.stversions`` folder for an entire year, use 365. If
     only for 10 days, use 10.  Corresponds to the
     :opt:`~folder.versioning.params.maxAge` option.
-    **Note: Set to 0 to keep versions forever.**
+    Set this to 0 to disable the age limit.  Syncthing still removes versions
+    that are too close together.  For example, if a file has two versions from
+    the last hour created 10 seconds apart, only the older one is kept.
 
 This means that there is only one version in each interval and as files age they
 will be deleted unless when the interval they are entering is empty. By keeping
@@ -355,7 +357,8 @@ example of such a section in the XML:
 
 .. option:: folder.versioning.params.maxAge
 
-    The maximum time to keep a version, in seconds.  Zero means to keep forever.
+    The maximum time to keep a version, in seconds.  Zero disables age-based
+    expiration.  The staggered versioning intervals still apply.
 
 .. option:: folder.versioning.params.command
 
